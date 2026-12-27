@@ -4,11 +4,13 @@ import pandas as pd
 
 def get_connection():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
+        host=st.secrets["mysql"]["host"],
+        port=st.secrets["mysql"]["port"],
+        user=st.secrets["mysql"]["user"],
         password=st.secrets["mysql"]["password"],
-        database="jobshield"
+        database=st.secrets["mysql"]["database"]
     )
+    
 def save_prediction(title, employment_type, prediction, red_flags):
     conn = get_connection()
     cursor = conn.cursor()
@@ -22,7 +24,7 @@ def save_prediction(title, employment_type, prediction, red_flags):
     conn.commit()
     cursor.close()
     conn.close()
-    
+
 def get_history():
     conn = get_connection()
     cursor = conn.cursor(dictionary=True)

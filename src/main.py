@@ -1,7 +1,12 @@
 import streamlit as st
 from predict import predict_job
 from risk_indicators import detect_risks
-from database import save_prediction, get_history
+import os
+
+if os.getenv("JOBSHIELD_STORAGE") == "mysql":
+    from database import save_prediction, get_history
+else:
+    from session_database import save_prediction, get_history
 
 st.set_page_config(
     page_title="JobShield | Fake Job Detector",
@@ -11,6 +16,7 @@ st.set_page_config(
 
 with st.sidebar:
     st.title("🛡️ JobShield")
+    st.caption("Storage: " + os.getenv("JOBSHIELD_STORAGE", "session"))
     page = st.radio("Navigation", ["Job Analysis", "Analytics Dashboard"])
     st.markdown("### About")
     st.write("An ML-powered system designed to identify potentially fraudulent job postings.")
@@ -88,7 +94,7 @@ if page == "Job Analysis":
 
             st.metric("Red Flags Detected", len(risks))
             save_prediction(title, employment_type, prediction, len(risks))
-            st.success("Prediction saved to database!")
+            st.success("Prediction saved to history!")
             st.caption("Warning signs are not definitive proof of fraud.")
 
 
