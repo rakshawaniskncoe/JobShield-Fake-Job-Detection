@@ -2,6 +2,12 @@
 
 An end-to-end machine learning application designed to identify potentially fraudulent job postings using Natural Language Processing, machine learning and rule-based risk detection.
 
+## 🌐 Live Demo
+
+[Launch JobShield](https://jobshield-fraud-detector.streamlit.app/)
+
+The online application uses session-based prediction history, while the local application supports persistent MySQL storage.
+
 ## Overview
 
 JobShield helps job seekers identify suspicious recruitment advertisements by analyzing job descriptions, company profiles, employment details and common fraud indicators.
